@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RTMapsDiagram version="4.8.0" EngineVersion="4.13" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
+  <RequiredPackages>
+    <File Version="2.1.8"><![CDATA[/opt/rtmaps/packages/rtmaps_image_processing_miscellaneous.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_image_processing_miscellaneous.pck]]></Relative></File>
+    <File Version="4.6.0"><![CDATA[/opt/rtmaps/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
+    <File Version="1.5.1"><![CDATA[/opt/rtmaps/packages/rtmaps_ros2_humble_1.5.1.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_ros2_humble_1.5.1.pck]]></Relative></File>
+  </RequiredPackages>
+  <EngineProperties>
+    <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
+    <Property LongName="Engine.startTime" Type="1">0</Property>
+    <Property LongName="Engine.session" Type="3"><![CDATA[unspecified]]></Property>
+    <Property LongName="Engine.recordingAtStart" Type="0">true</Property>
+    <Property LongName="Engine.recording" Type="0">true</Property>
+    <Property LongName="Engine.sequentialStart" Type="0">false</Property>
+    <Property LongName="Engine.shutdownTimeout" Type="1">10000000</Property>
+    <Property LongName="Engine.autoDetectStartTime" Type="0">true</Property>
+    <Property LongName="Engine.coreFunctionsToSaveInDiag" Type="4"><![CDATA[0|-1]]></Property>
+    <Property LongName="Engine.useUTCTimeReference" Type="0">false</Property>
+    <Property LongName="Engine.fastForwardThreshold" Type="1">2000</Property>
+    <Property LongName="Engine.fastRewindThreshold" Type="1">-2000</Property>
+    <Property LongName="Engine.priorityClass" Type="4"><![CDATA[3|0|Shared Time|Preemptive|Auto]]></Property>
+    <Property LongName="Engine.posixTimerThread" Type="4"><![CDATA[3|0|Auto|Timer Interval|Real Time Clock]]></Property>
+    <Property LongName="Engine.posixRealTimeClockIrqFrequency" Type="4"><![CDATA[4|0|1024|2048|4096|8192]]></Property>
+    <Property LongName="Engine.posixPreemptiveSchedulingPolicy" Type="4"><![CDATA[2|0|FIFO|Round Robin]]></Property>
+    <Property LongName="Engine.windowsUsePerformanceCounter" Type="0">true</Property>
+  </EngineProperties>
+  <ClocksManagement>
+    <Property LongName="ClocksManagement.activeClock" Type="4"><![CDATA[1|0|RTMaps_standard_clock]]></Property>
+  </ClocksManagement>
+  <Component InstanceName="Convertisseur" Model="AnyColorSpaceConverter" Version="1.0.4" x="392" y="80" z="0">
+    <Input LongName="Convertisseur.imgInput" Name="imgInput">
+      <Property LongName="Convertisseur.imgInput.readerType" Type="1">0</Property>
+      <Property LongName="Convertisseur.imgInput.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="Convertisseur.IplImageOutput" Name="IplImageOutput">
+      <Property LongName="Convertisseur.IplImageOutput.subsampling" Type="1">1</Property>
+      <Property LongName="Convertisseur.IplImageOutput.fifosize" Type="1">16</Property>
+      <Property LongName="Convertisseur.IplImageOutput.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="Convertisseur.outputPixelFormat" Type="4"><![CDATA[24|5|BGR|BGRA|GRAY|I420|IYU|RGB|RGB 555|RGB 565|RGBA|UYVY|UYY|VYUY|Y211|Y41P|YUV|YUVA|YUV 411|YUV 420|YUV 422|YUY2|YUYV|YV12|YVU9|YVYU]]></Property>
+    <Property LongName="Convertisseur.outputPlanar" Type="0">false</Property>
+    <Property LongName="Convertisseur.outputDepth" Type="4"><![CDATA[7|1|U1|U8|S8|U16|S16|S32|F32]]></Property>
+    <Property LongName="Convertisseur.threaded" Type="0">true</Property>
+    <Property LongName="Convertisseur.priority" Type="1">128</Property>
+    <Property LongName="Convertisseur.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="DataViewer1" Model="DataViewer" Version="2.1.1" x="936" y="312" z="0">
+    <Input LongName="DataViewer1.input_0" Name="input_0">
+      <Property LongName="DataViewer1.input_0.readerType" Type="1">4</Property>
+      <Property LongName="DataViewer1.input_0.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="DataViewer1.input_1" Name="input_1">
+      <Property LongName="DataViewer1.input_1.readerType" Type="1">4</Property>
+      <Property LongName="DataViewer1.input_1.subsampling" Type="1">1</Property>
+    </Input>
+    <Property LongName="DataViewer1.begin_guard" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="DataViewer1.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+    <Property LongName="DataViewer1.autoDirty" Type="0">true</Property>
+    <Property LongName="DataViewer1.run" Type="0">true</Property>
+    <Property LongName="DataViewer1.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
+    <Property LongName="DataViewer1.moveable" Type="0">true</Property>
+    <Property LongName="DataViewer1.hidden" Type="0">false</Property>
+    <Property LongName="DataViewer1.title" Type="3"><![CDATA[]]></Property>
+    <Property LongName="DataViewer1.x" Type="1">11</Property>
+    <Property LongName="DataViewer1.y" Type="1">187</Property>
+    <Property LongName="DataViewer1.x" Type="1">627</Property>
+    <Property LongName="DataViewer1.y" Type="1">329</Property>
+    <Property LongName="DataViewer1.width" Type="1">552</Property>
+    <Property LongName="DataViewer1.height" Type="1">433</Property>
+    <Property LongName="DataViewer1.end_guard" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="DataViewer1.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="DataViewer1.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+    <Property LongName="DataViewer1.nbInputs" Type="1">2</Property>
+    <Property LongName="DataViewer1.compactMode" Type="0">false</Property>
+    <Property LongName="DataViewer1.showInfo" Type="0">true</Property>
+    <Property LongName="DataViewer1.showData" Type="0">true</Property>
+    <Property LongName="DataViewer1.showPrettyTimestamp" Type="0">true</Property>
+    <Property LongName="DataViewer1.float32Format" Type="3"><![CDATA[%9g]]></Property>
+    <Property LongName="DataViewer1.float64Format" Type="3"><![CDATA[%9g]]></Property>
+    <Property LongName="DataViewer1.integer8Format" Type="3"><![CDATA[%d]]></Property>
+    <Property LongName="DataViewer1.integer16Format" Type="3"><![CDATA[%d]]></Property>
+    <Property LongName="DataViewer1.integer32Format" Type="3"><![CDATA[%I32d]]></Property>
+    <Property LongName="DataViewer1.integer64Format" Type="3"><![CDATA[%I64d]]></Property>
+    <Property LongName="DataViewer1.unsignedInteger8Format" Type="3"><![CDATA[%u]]></Property>
+    <Property LongName="DataViewer1.unsignedInteger16Format" Type="3"><![CDATA[%u]]></Property>
+    <Property LongName="DataViewer1.unsignedInteger32Format" Type="3"><![CDATA[%I32u]]></Property>
+    <Property LongName="DataViewer1.unsignedInteger64Format" Type="3"><![CDATA[%I64u]]></Property>
+    <Property LongName="DataViewer1.hexDisplay" Type="0">false</Property>
+    <Property LongName="DataViewer1.internalState" Type="3" SubType="128"><![CDATA[238;290]]></Property>
+    <Property LongName="DataViewer1.expandedState" Type="3" SubType="128"><![CDATA[1|Python_inferences.detected_boxes;0|Info:Python_inferences.detected_boxes;1|Data:Python_inferences.detected_boxes;0|[0]:Data:Python_inferences.detected_boxes;0|[1]:Data:Python_inferences.detected_boxes;1|Python_inferences.nb_vehicles;0|Info:Python_inferences.nb_vehicles;1|Data:Python_inferences.nb_vehicles]]></Property>
+    <Property LongName="DataViewer1.expandedState" Type="3" SubType="128"><![CDATA[1|Python_inferences.detected_boxes;0|Info:Python_inferences.detected_boxes;1|Data:Python_inferences.detected_boxes;1|[0]:Data:Python_inferences.detected_boxes;0|[1]:Data:Python_inferences.detected_boxes;1|[2]:Data:Python_inferences.detected_boxes;1|Python_inferences.nb_vehicles;0|Info:Python_inferences.nb_vehicles;1|Data:Python_inferences.nb_vehicles]]></Property>
+    <ReadOnlyProperty LongName="DataViewer1.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="DataViewer1.threaded" Type="0">true</Property>
+    <Property LongName="DataViewer1.priority" Type="1">128</Property>
+    <Property LongName="DataViewer1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="ImageViewer1" Model="ImageViewer" Version="7.10.6" x="1184" y="112" z="0">
+    <Input LongName="ImageViewer1.input" Name="input">
+      <Property LongName="ImageViewer1.input.readerType" Type="1">2</Property>
+      <Property LongName="ImageViewer1.input.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="ImageViewer1.iDrawingObjects" Name="iDrawingObjects">
+      <Property LongName="ImageViewer1.iDrawingObjects.readerType" Type="1">2</Property>
+      <Property LongName="ImageViewer1.iDrawingObjects.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="ImageViewer1.mouseClick" Name="mouseClick">
+      <Property LongName="ImageViewer1.mouseClick.subsampling" Type="1">1</Property>
+      <Property LongName="ImageViewer1.mouseClick.fifosize" Type="1">16</Property>
+      <Property LongName="ImageViewer1.mouseClick.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="ImageViewer1.keyPress" Name="keyPress">
+      <Property LongName="ImageViewer1.keyPress.subsampling" Type="1">1</Property>
+      <Property LongName="ImageViewer1.keyPress.fifosize" Type="1">16</Property>
+      <Property LongName="ImageViewer1.keyPress.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="ImageViewer1.title" Type="3"><![CDATA[Image Viewer]]></Property>
+    <Property LongName="ImageViewer1.x" Type="1">933</Property>
+    <Property LongName="ImageViewer1.y" Type="1">224</Property>
+    <Property LongName="ImageViewer1.x" Type="1">771</Property>
+    <Property LongName="ImageViewer1.y" Type="1">623</Property>
+    <Property LongName="ImageViewer1.width" Type="1">960</Property>
+    <Property LongName="ImageViewer1.height" Type="1">540</Property>
+    <Property LongName="ImageViewer1.autoResize" Type="0">false</Property>
+    <Property LongName="ImageViewer1.imagePriority" Type="0">false</Property>
+    <Property LongName="ImageViewer1.accumulateDrawingObjects" Type="0">false</Property>
+    <Property LongName="ImageViewer1.updateGeometryOnDeath" Type="0">true</Property>
+    <Property LongName="ImageViewer1.alwaysOnTop" Type="0">true</Property>
+    <Property LongName="ImageViewer1.displayBorder" Type="0">true</Property>
+    <Property LongName="ImageViewer1.threaded" Type="0">true</Property>
+    <Property LongName="ImageViewer1.priority" Type="1">128</Property>
+    <Property LongName="ImageViewer1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="Overlay" Model="OverlayDrawing" Version="5.6.3" x="944" y="80" z="0">
+    <Input LongName="Overlay.input" Name="input">
+      <Property LongName="Overlay.input.readerType" Type="1">0</Property>
+      <Property LongName="Overlay.input.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="Overlay.drawingObjects" Name="drawingObjects">
+      <Property LongName="Overlay.drawingObjects.readerType" Type="1">0</Property>
+      <Property LongName="Overlay.drawingObjects.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="Overlay.output" Name="output">
+      <Property LongName="Overlay.output.subsampling" Type="1">1</Property>
+      <Property LongName="Overlay.output.fifosize" Type="1">16</Property>
+      <Property LongName="Overlay.output.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="Overlay.nbDrawingObjectsInputs" Type="1">1</Property>
+    <Property LongName="Overlay.imagePriority" Type="0">true</Property>
+    <Property LongName="Overlay.synchronized" Type="0">false</Property>
+    <Property LongName="Overlay.synchroTolerance" Type="1">0</Property>
+    <Property LongName="Overlay.scale" Type="2">1</Property>
+    <Property LongName="Overlay.xOffset" Type="1">0</Property>
+    <Property LongName="Overlay.yOffset" Type="1">0</Property>
+    <Property LongName="Overlay.threaded" Type="0">true</Property>
+    <Property LongName="Overlay.priority" Type="1">128</Property>
+    <Property LongName="Overlay.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="Python_inferences" Model="PythonBridge" Version="4.6.0" x="656" y="160" z="0">
+    <Input LongName="Python_inferences.in" Name="in">
+      <Property LongName="Python_inferences.in.readerType" Type="1">2</Property>
+      <Property LongName="Python_inferences.in.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="Python_inferences.nb_vehicles" Name="nb_vehicles">
+      <Property LongName="Python_inferences.nb_vehicles.subsampling" Type="1">1</Property>
+      <Property LongName="Python_inferences.nb_vehicles.fifosize" Type="1">16</Property>
+      <Property LongName="Python_inferences.nb_vehicles.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="Python_inferences.detected_boxes" Name="detected_boxes">
+      <Property LongName="Python_inferences.detected_boxes.subsampling" Type="1">1</Property>
+      <Property LongName="Python_inferences.detected_boxes.fifosize" Type="1">16</Property>
+      <Property LongName="Python_inferences.detected_boxes.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="Python_inferences.guard_begin" Type="0" SubType="128">true</Property>
+    <Property LongName="Python_inferences.internalInputs" Type="3" SubType="128"><![CDATA[in;18==]]></Property>
+    <Property LongName="Python_inferences.internalOutputs" Type="3" SubType="128"><![CDATA[nb_vehicles;0==;0#detected_boxes;21==;50]]></Property>
+    <Property LongName="Python_inferences.internalProperties" Type="3" SubType="128"><![CDATA[model||13||/home/barsot/Documents/sv_vision/models/yolo_corrected_annotations_600_epochs/600/12/small.pt||14#yaw_speed_distance_model||13||/home/barsot/Documents/sv_vision/models/yaw_speed_dist_corrected/resnet18/best_model.pth||14#confidence||11||0.65#useGPU||23||0#display_boxes||23||1#display_yaw_speed_distance||23||0]]></Property>
+    <Property LongName="Python_inferences.internalProperties" Type="3" SubType="128"><![CDATA[model||13||/home/barsot/Documents/sv_vision/models/yolo_corrected_annotations_600_epochs/600/12/small.pt||14#yaw_speed_distance_model||13||/home/barsot/Documents/sv_vision/models/yaw_speed_dist_corrected/resnet18/best_model.pth||14#confidence||11||0.65#useGPU||23||0#display_boxes||23||1#display_yaw_speed_distance||23||1]]></Property>
+    <ReadOnlyProperty LongName="Python_inferences.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+    <Property LongName="Python_inferences.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+    <Property LongName="Python_inferences.capturePythonPrint" Type="0">true</Property>
+    <Property LongName="Python_inferences.useTCPOnly" Type="0">false</Property>
+    <ReadOnlyProperty LongName="Python_inferences.pythonPID" Type="1">26972</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="Python_inferences.pythonPID" Type="1">24734</ReadOnlyProperty>
+    <Property LongName="Python_inferences.FileSHMSize" Type="1">24883435</Property>
+    <Property LongName="Python_inferences.useNuitka" Type="0">false</Property>
+    <Property LongName="Python_inferences.loadingTimeout" Type="1">8000000</Property>
+    <Property LongName="Python_inferences.alwaysReloadAtStart" Type="0">false</Property>
+    <ReadOnlyProperty LongName="Python_inferences.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="Python_inferences.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+    <Property LongName="Python_inferences.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+    <Property LongName="Python_inferences.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+    <Property LongName="Python_inferences.pythonFilename" Type="3" SubType="80"><![CDATA[/home/barsot/Documents/sv_vision/src/rtmaps_detection/inference_yaw_speed_distance.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/inference_yaw_speed_distance.py]]></Relative></Property>
+    <Property LongName="Python_inferences.readingPolicy" Type="4"><![CDATA[5|1|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+    <Property LongName="Python_inferences.timeout" Type="1" SubType="1">-1</Property>
+    <Property LongName="Python_inferences.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+    <ReadOnlyProperty LongName="Python_inferences.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="Python_inferences.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+    <Property LongName="Python_inferences.model" Type="3" SubType="16"><![CDATA[/home/barsot/Documents/sv_vision/models/yolo_corrected_annotations_600_epochs/600/12/small.pt]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../models/yolo_corrected_annotations_600_epochs/600/12/small.pt]]></Relative></Property>
+    <Property LongName="Python_inferences.yaw_speed_distance_model" Type="3" SubType="16"><![CDATA[/home/barsot/Documents/sv_vision/models/yaw_speed_dist_corrected/resnet18/best_model.pth]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../models/yaw_speed_dist_corrected/resnet18/best_model.pth]]></Relative></Property>
+    <Property LongName="Python_inferences.confidence" Type="2">0.65</Property>
+    <Property LongName="Python_inferences.useGPU" Type="0">false</Property>
+    <Property LongName="Python_inferences.display_boxes" Type="0">true</Property>
+    <Property LongName="Python_inferences.display_yaw_speed_distance" Type="0">false</Property>
+    <Property LongName="Python_inferences.display_yaw_speed_distance" Type="0">true</Property>
+    <Property LongName="Python_inferences.guard_end" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="Python_inferences.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="Python_inferences.threaded" Type="0">true</Property>
+    <Property LongName="Python_inferences.priority" Type="1">128</Property>
+    <Property LongName="Python_inferences.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="ROS2_subscriber" Model="ROS2_topic_subscriber" Version="1.1.0" x="64" y="80" z="0">
+    <Output LongName="ROS2_subscriber.ROS2_subscriber_fr4iav_camera_middle" Name="ROS2_subscriber_fr4iav_camera_middle">
+      <Property LongName="ROS2_subscriber.ROS2_subscriber_fr4iav_camera_middle.subsampling" Type="1">1</Property>
+      <Property LongName="ROS2_subscriber.ROS2_subscriber_fr4iav_camera_middle.fifosize" Type="1">10</Property>
+      <Property LongName="ROS2_subscriber.ROS2_subscriber_fr4iav_camera_middle.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="ROS2_subscriber.topic_name" Type="3"><![CDATA[fr4iav/camera_middle]]></Property>
+    <Property LongName="ROS2_subscriber.topic_type" Type="4"><![CDATA[11|1|std_msgs|sensor_msgs|geometry_msgs|nav_msgs|stereo_msgs|trajectory_msgs|visualization_msgs|actionlib_msgs|diagnostic_msgs|can_msgs|generic]]></Property>
+    <Property LongName="ROS2_subscriber.message" Type="4"><![CDATA[15|1|CompressedImage|Image|Imu|JointState|Joy|JoyFeedback|JoyFeedbackArray|LaserScan|NavSatFix|NavSatStatus|PointCloud|PointCloud2|PointField|Range|CameraInfo]]></Property>
+    <Property LongName="ROS2_subscriber.subscribe_queue_size" Type="1">-1</Property>
+    <Property LongName="ROS2_subscriber.transfer_ROS_timestamps_fr4iav_camera_middle" Type="0">false</Property>
+    <Property LongName="ROS2_subscriber.qos_setting_fr4iav_camera_middle" Type="4"><![CDATA[2|0|reliable|best_effort]]></Property>
+    <Property LongName="ROS2_subscriber.threaded" Type="0">true</Property>
+    <Property LongName="ROS2_subscriber.priority" Type="1">128</Property>
+    <Property LongName="ROS2_subscriber.autoStart" Type="0">true</Property>
+  </Component>
+  <Connection Output="ROS2_subscriber.ROS2_subscriber_fr4iav_camera_middle" Input="Convertisseur.imgInput"/>
+  <Connection Output="Python_inferences.detected_boxes" Input="DataViewer1.input_0"/>
+  <Connection Output="Python_inferences.nb_vehicles" Input="DataViewer1.input_1"/>
+  <Connection Output="Overlay.output" Input="ImageViewer1.input"/>
+  <Connection Output="Convertisseur.IplImageOutput" Input="Overlay.input"/>
+  <Connection Output="Python_inferences.detected_boxes" Input="Overlay.drawingObjects"/>
+  <Connection Output="Convertisseur.IplImageOutput" Input="Python_inferences.in"/>
+  <RTBoardView ID="JavaStudio1.0">
+    <CommentBox x="14" y="9" z="-1" w="200" h="250" align="2" bgcolor="d2d2d2" fgcolor="0">Video source&#13;
+</CommentBox>
+    <CommentBox x="348" y="7" z="-1" w="200" h="250" align="2" bgcolor="d2d2d2" fgcolor="0">Image conversion</CommentBox>
+    <CommentBox x="595" y="9" z="-1" w="200" h="250" align="2" bgcolor="d2d2d2" fgcolor="0">Inference model</CommentBox>
+    <CommentBox x="874" y="9" z="-1" w="200" h="250" align="2" bgcolor="d2d2d2" fgcolor="0">Overlaying the bounding boxes onto the image</CommentBox>
+    <CommentBox x="1128" y="9" z="-1" w="200" h="250" align="2" bgcolor="d2d2d2" fgcolor="0">Display result</CommentBox>
+    <ConnectionShape InstanceName="Condition_1.a" color="0"/>
+    <ConnectionShape InstanceName="Convertisseur.imgInput" color="0"/>
+    <ConnectionShape InstanceName="DataViewer1.input_0" color="0"/>
+    <ConnectionShape InstanceName="DataViewer1.input_1" color="0"/>
+    <ConnectionShape InstanceName="Get_VectorSizes_1.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer1.input" color="0"/>
+    <ConnectionShape InstanceName="Led_1.input0" color="0"/>
+    <ConnectionShape InstanceName="OpenCV_PatternRecognition_1.imageIn" color="0"/>
+    <ConnectionShape InstanceName="Overlay.drawingObjects" color="0"/>
+    <ConnectionShape InstanceName="Overlay.input" color="0"/>
+    <ConnectionShape InstanceName="Python_inferences.in" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.input_image" color="0"/>
+  </RTBoardView>
+</RTMapsDiagram>
