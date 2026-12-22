@@ -1,5 +1,5 @@
 [project]
-name = "vehicle-car-detection"
+name = "car-detection-yolo"
 version = "0.1.0"
 description = "Pipeline modulaire pour préparer un dataset et entraîner YOLO à détecter les voitures."
 readme = "README.md"

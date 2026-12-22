@@ -17,7 +17,10 @@ def train_models() -> list[Path]:
     config = load_config()
     if not os.getenv("WANDB_API_KEY"):
         os.environ.setdefault("WANDB_MODE", "disabled")
-    config.project.mkdir(parents=True, exist_ok=True)
+    # Chemin absolu obligatoire : avec un chemin relatif, Ultralytics 8.4 enregistre sous
+    # runs/detect/<project>/ au lieu de <project>/.
+    project = config.project.resolve()
+    project.mkdir(parents=True, exist_ok=True)
     best_models: list[Path] = []
 
     for model_name in config.models:
@@ -31,7 +34,7 @@ def train_models() -> list[Path]:
             imgsz=config.image_size,
             workers=config.workers,
             device=config.device,
-            project=str(config.project),
+            project=str(project),
             name=run_name,
             exist_ok=True,
             pretrained=True,
@@ -43,8 +46,8 @@ def train_models() -> list[Path]:
             plots=True,
             verbose=True,
         )
-        save_dir = config.project / run_name
-        best_weights = save_dir / "weights" / "best.pt"
+        # Chemin réel du meilleur poids, donné par Ultralytics plutôt que reconstruit à la main.
+        best_weights = Path(model.trainer.best)
         if not best_weights.is_file():
             raise FileNotFoundError(f"Le meilleur modèle n'a pas été produit : {best_weights}")
         best_models.append(best_weights)
@@ -58,7 +61,7 @@ def train_models() -> list[Path]:
                 imgsz=config.image_size,
                 workers=config.workers,
                 device=config.device,
-                project=str(config.project),
+                project=str(project),
                 name=f"{run_name}-test",
                 exist_ok=True,
                 plots=True,

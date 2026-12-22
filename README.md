@@ -1,4 +1,4 @@
-# Vision research toolkit
+# car-detection-yolo
 
 Pipeline modulaire pour préparer un dataset de détection de voitures et entraîner des modèles YOLO légers localement.
 
@@ -17,7 +17,7 @@ cp .env.example .env
 
 `uv sync` crée et utilise l’environnement virtuel local `.venv/`. Les commandes ci-dessous passent par `uv run`; il n’est pas nécessaire d’activer manuellement l’environnement. Pour l’activer dans un terminal : `source .venv/bin/activate` (puis `deactivate` pour en sortir).
 
-Les paramètres de départ sont conçus pour un Mac/CPU : YOLOv5nu et YOLOv8n, 10 epochs, batch 4 et images 416×416. Ajuste `.env` selon la mémoire et le temps disponibles. W&B reste désactivé par défaut; aucune clé n’est nécessaire.
+Les paramètres de départ sont conçus pour un Mac : YOLOv5nu et YOLOv8n, 10 epochs, batch 4 et images 416×416. Le device est choisi automatiquement (`YOLO_DEVICE=auto`) : GPU NVIDIA s'il y en a un, sinon GPU Apple (`mps`) sur Mac, sinon CPU. Ajuste `.env` selon la mémoire et le temps disponibles. W&B reste désactivé par défaut; aucune clé n’est nécessaire.
 
 ## Étapes
 

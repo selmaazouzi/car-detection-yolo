@@ -23,6 +23,23 @@ class TrainingConfig:
     seed: int
 
 
+def resolve_device(requested: str) -> str:
+    """Traduit `auto` en meilleur device disponible : GPU NVIDIA, puis GPU Apple (mps), puis CPU.
+
+    Ultralytics ne choisit jamais `mps` tout seul : sans ça, un Mac entraîne sur CPU.
+    Toute autre valeur (`cpu`, `mps`, `0`, `0,1`...) est passée telle quelle à Ultralytics.
+    """
+    if requested.strip().lower() != "auto":
+        return requested
+    import torch  # importé ici : torch est lourd et inutile si le device est fixé
+
+    if torch.cuda.is_available():
+        return "0"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 def load_config() -> TrainingConfig:
     load_dotenv()
     model_names = tuple(
@@ -37,7 +54,7 @@ def load_config() -> TrainingConfig:
         batch=int(os.getenv("YOLO_BATCH", "4")),
         image_size=int(os.getenv("YOLO_IMAGE_SIZE", "416")),
         workers=int(os.getenv("YOLO_WORKERS", "2")),
-        device=os.getenv("YOLO_DEVICE", "cpu"),
+        device=resolve_device(os.getenv("YOLO_DEVICE", "auto")),
         project=Path(os.getenv("YOLO_PROJECT", "runs/car-detection")),
         patience=int(os.getenv("YOLO_PATIENCE", "5")),
         seed=int(os.getenv("YOLO_SEED", "42")),
