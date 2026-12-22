@@ -45,5 +45,3 @@ poetry run python -m src.yolo.train
 | `src/yolo/prepare.py` | Vérification du dataset et affichage de la configuration |
 | `src/yolo/train.py` | Entraînement comparatif et évaluation finale sur test |
 | `src/inferences/` | Inférence existante et modèles de régression auxiliaires |
-
-Les autres scripts historiques de préparation sont conservés séparément; le nouveau flux de détection de voitures n’en dépend pas.
