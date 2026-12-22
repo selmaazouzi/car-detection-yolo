@@ -8,11 +8,10 @@ This repository is a starting point for computer-vision experiments. The current
 | --- | --- |
 | `src/scripts/` | Calibration, dataset preparation, annotation and utility scripts |
 | `src/inferences/` | Image inference and shared inference helpers |
-| `src/rtmdet_configs/` | RTMDet configuration files |
 | `src/tests_unitaires/` | Existing unit tests |
 | `datasets/`, `models/` | Dataset configuration and model assets |
 
-Some workflows additionally expect local datasets, model weights, ROS 2 packages, CUDA, or external MMDetection installations. Those resources are not guaranteed to be present in a fresh checkout.
+Some workflows additionally expect local datasets, model weights, ROS 2 packages, or CUDA. Those resources are not guaranteed to be present in a fresh checkout.
 
 ## Setup
 
@@ -22,7 +21,7 @@ The main Poetry configuration targets Python 3.10. Create an environment and ins
 poetry install
 ```
 
-For Python 3.11, `pyproject_311.toml` is provided as an alternate configuration; use it only if that environment is needed. ROS 2 and RTMDet workflows have additional platform-specific requirements and are not covered by the base installation.
+For Python 3.11, `pyproject_311.toml` is provided as an alternate configuration; use it only if that environment is needed. ROS 2 workflows have additional platform-specific requirements and are not covered by the base installation.
 
 ## Main entry points
 

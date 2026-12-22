@@ -51,7 +51,6 @@ class GenericInferencer:
     def __init__(self,
                  detector_mode="yolo",
                  model_path=None,
-                 config_path=None,
                  second_model_dir=None,
                  conf_threshold=0.75,
                  device=None):
@@ -62,8 +61,7 @@ class GenericInferencer:
         self.detector = load_detector(
             mode=detector_mode,
             model_path=model_path,
-            device=self.device,
-            config=config_path
+            device=self.device
         )
         """
         Initialise le GenericInferencer, charge le détecteur et le modèle de régression.
@@ -71,11 +69,9 @@ class GenericInferencer:
         Parameters
         ----------
         detector_mode : str, optional
-            Mode du détecteur ('yolo' ou 'rtmdet'), par défaut "yolo".
+            Mode du détecteur ("yolo").
         model_path : str
             Chemin vers le modèle de détection.
-        config_path : str or None
-            Chemin vers le fichier de configuration du détecteur.
         second_model_dir : str
             Répertoire contenant le second modèle (yaw/speed/distance).
         conf_threshold : float, optional
@@ -303,9 +299,8 @@ class GenericInferencer:
 
 if __name__ == "__main__":
     inferencer = GenericInferencer(
-        detector_mode="rtmdet", # rtmdet ou yolo
-        model_path="runs/finetuned/mmdet_runs/rtmdet_s/epoch_100.pth",
-        config_path="src/rtmdet_configs/rtmdet_s.py", # None pour YOLO
+        detector_mode="yolo",
+        model_path="models/yolov8s.pt",
         second_model_dir="models/yaw_speed_dist/convnext_tiny",
         conf_threshold=0.75
     )

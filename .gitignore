@@ -29,7 +29,6 @@ datasets/**/val/
 datasets/**/test/
 donnees/
 runs/
-mmdet_runs/
 wandb/
 runs/wandb/
 

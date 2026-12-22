@@ -69,74 +69,14 @@ class YoloDetector(BaseDetector):
         return boxes, scores, classes
 
 
-# -------- Implémentation RTMDet --------
-class RTMDetDetector(BaseDetector):
-    """
-    Détecteur d'objets utilisant RTMDet via MMDetection.
-
-    Args:
-        config (str): Chemin vers le fichier de configuration MMDetection.
-        checkpoint (str): Chemin vers le fichier de poids du modèle.
-        device (str): Dispositif de calcul ("cuda" ou "cpu").
-
-    Description:
-        - Initialise le modèle RTMDet.
-        - Patch torch.load pour forcer `weights_only=False` (compatibilité MMDetection).
-    """
-    def __init__(self, config, checkpoint, device):
-        from mmdet.apis import init_detector
-        import torch
-
-        # Patch torch.load pour forcer weights_only=False
-        _orig_torch_load = torch.load
-        def torch_load_weights_only_false(*args, **kwargs):
-            kwargs["weights_only"] = False
-            return _orig_torch_load(*args, **kwargs)
-        torch.load = torch_load_weights_only_false
-
-        self.model = init_detector(config, checkpoint, device=device)
-
-    def detect(self, frame):
-        """
-        Détecte les objets dans une image en utilisant RTMDet.
-
-        Args:
-            frame (np.ndarray): Image à analyser.
-
-        Returns:
-            tuple: (boxes, scores, classes)
-                - boxes (np.ndarray): coordonnées [x1, y1, x2, y2].
-                - scores (np.ndarray): score de confiance pour chaque bbox.
-                - classes (np.ndarray): classes prédites pour chaque bbox.
-
-        Remarques:
-            - Si le résultat est un DetDataSample, utilise pred_instances pour récupérer les bbox.
-            - Retourne des arrays vides si aucune instance détectée.
-        """
-        from mmdet.apis import inference_detector
-        result = inference_detector(self.model, frame)
-        boxes, scores, classes = [], [], []
-
-        if hasattr(result, 'pred_instances'):
-            instances = result.pred_instances
-            if instances is not None:
-                boxes = instances.bboxes.cpu().numpy()
-                scores = instances.scores.cpu().numpy()
-                classes = instances.labels.cpu().numpy()
-
-        return np.array(boxes), np.array(scores), np.array(classes)
-
-
-# -------- Choix du détecteur --------
-def load_detector(mode, model_path, device, config=None):
+def load_detector(mode, model_path, device):
     """
     Charge un détecteur d'objets en fonction du mode choisi.
 
     Args:
-        mode (str): "yolo" ou "rtmdet".
+        mode (str): Nom du détecteur (seul "yolo" est pris en charge).
         model_path (str): Chemin vers le fichier de poids du modèle.
         device (str): Dispositif de calcul ("cuda" ou "cpu").
-        config (str, optionnel): Chemin vers le fichier de config (pour RTMDet).
 
     Returns:
         BaseDetector: Instance du détecteur correspondant.
@@ -146,11 +86,7 @@ def load_detector(mode, model_path, device, config=None):
 
     Description:
         - "yolo" : instancie YoloDetector.
-        - "rtmdet" : instancie RTMDetDetector avec config et checkpoint.
     """
     if mode == "yolo":
         return YoloDetector(model_path, device)
-    elif mode == "rtmdet":
-        return RTMDetDetector(config, model_path, device)
-    else:
-        raise ValueError("Mode de détecteur inconnu")
+    raise ValueError(f"Mode de détecteur inconnu : {mode}")
