@@ -47,3 +47,15 @@ def test_rejects_other_classes(tmp_path: Path) -> None:
 def test_rejects_empty_split(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError, match="Split val absent ou vide"):
         validate_dataset(make_config(make_prepared_dataset(tmp_path, empty_val=True)))
+
+
+def test_simple_model_name_goes_to_weights_dir(tmp_path: Path) -> None:
+    config = make_config(tmp_path / "data.yaml")
+    assert config.weights_path("yolov8n.pt") == Path("weights/yolov8n.pt")
+
+
+def test_explicit_weights_path_is_kept(tmp_path: Path) -> None:
+    config = make_config(tmp_path / "data.yaml")
+    assert config.weights_path("runs/car-detection/yolov8n/weights/best.pt") == Path(
+        "runs/car-detection/yolov8n/weights/best.pt"
+    )

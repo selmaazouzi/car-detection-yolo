@@ -26,6 +26,7 @@ build/
 /data/
 /donnees/
 /runs/
+/weights/
 /outputs/
 /wandb/
 

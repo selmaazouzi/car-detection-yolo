@@ -28,7 +28,7 @@ def train_models() -> list[Path]:
     for model_name in config.models:
         run_name = Path(model_name).stem
         print(f"\nEntraînement de {model_name} sur {config.device}...")
-        model = YOLO(model_name)
+        model = YOLO(str(config.weights_path(model_name)))
         model.train(
             data=str(config.data_yaml.resolve()),
             epochs=config.epochs,

@@ -39,8 +39,9 @@ def download_weights(config: TrainingConfig) -> None:
     from ultralytics import YOLO  # importé ici : lourd, et inutile pour la seule validation
 
     for model_name in config.models:
-        model = YOLO(model_name)
-        print(f"Poids YOLO prêts : {model_name} (tâche : {model.task})")
+        weights = config.weights_path(model_name)
+        model = YOLO(str(weights))
+        print(f"Poids YOLO prêts : {weights} (tâche : {model.task})")
 
 
 def main() -> None:

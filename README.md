@@ -17,7 +17,7 @@ cp .env.example .env
 
 `uv sync` crée et utilise l’environnement virtuel local `.venv/`. Les commandes ci-dessous passent par `uv run`; il n’est pas nécessaire d’activer manuellement l’environnement. Pour l’activer dans un terminal : `source .venv/bin/activate` (puis `deactivate` pour en sortir).
 
-Les paramètres de départ sont conçus pour un Mac : YOLOv5nu et YOLOv8n, 10 epochs, batch 4 et images 416×416. Le device est choisi automatiquement (`YOLO_DEVICE=auto`) : GPU NVIDIA s'il y en a un, sinon GPU Apple (`mps`) sur Mac, sinon CPU. Ajuste `.env` selon la mémoire et le temps disponibles. W&B reste désactivé par défaut; aucune clé n’est nécessaire.
+Les paramètres de départ sont conçus pour un Mac : YOLOv5nu et YOLOv8n, 10 epochs, batch 16 et images 416×416. Le device est choisi automatiquement (`YOLO_DEVICE=auto`) : GPU NVIDIA s'il y en a un, sinon GPU Apple (`mps`) sur Mac, sinon CPU. Ajuste `.env` selon la mémoire et le temps disponibles. W&B reste désactivé par défaut; aucune clé n’est nécessaire.
 
 ## Étapes
 
@@ -35,7 +35,7 @@ uv run python -m src.training.check_setup
 uv run python -m src.training.train
 ```
 
-`train_yolo.py` reste disponible comme raccourci pour l’étape 4. Ultralytics téléchargera les poids préentraînés nano au premier entraînement; les résultats et poids générés restent sous `runs/`, ignoré par Git.
+`train_yolo.py` reste disponible comme raccourci pour l’étape 4. Ultralytics téléchargera les poids préentraînés nano au premier entraînement dans `weights/` (réglable avec `YOLO_WEIGHTS_DIR`); les résultats et poids entraînés restent sous `runs/`. Les deux dossiers sont ignorés par Git.
 
 ## Tests
 

@@ -21,6 +21,17 @@ class TrainingConfig:
     project: Path
     patience: int
     seed: int
+    # Dossier où sont téléchargés les poids préentraînés (yolov8n.pt...), ignoré par Git.
+    weights_dir: Path = Path("weights")
+
+    def weights_path(self, model_name: str) -> Path:
+        """Chemin des poids d'un modèle : `weights/<nom>` pour un nom simple comme `yolov8n.pt`.
+
+        Un chemin explicite (`mes_poids/best.pt`) est gardé tel quel. Sans ça, Ultralytics
+        télécharge les poids dans le dossier courant, donc à la racine du projet.
+        """
+        path = Path(model_name)
+        return self.weights_dir / path if path.parent == Path(".") else path
 
 
 def resolve_device(requested: str) -> str:
@@ -51,11 +62,12 @@ def load_config() -> TrainingConfig:
         data_yaml=Path(os.getenv("PREPARED_DATASET_DIR", "data/processed/car-detection")) / "data.yaml",
         models=model_names,
         epochs=int(os.getenv("YOLO_EPOCHS", "10")),
-        batch=int(os.getenv("YOLO_BATCH", "4")),
+        batch=int(os.getenv("YOLO_BATCH", "16")),
         image_size=int(os.getenv("YOLO_IMAGE_SIZE", "416")),
         workers=int(os.getenv("YOLO_WORKERS", "2")),
         device=resolve_device(os.getenv("YOLO_DEVICE", "auto")),
         project=Path(os.getenv("YOLO_PROJECT", "runs/car-detection")),
         patience=int(os.getenv("YOLO_PATIENCE", "5")),
         seed=int(os.getenv("YOLO_SEED", "42")),
+        weights_dir=Path(os.getenv("YOLO_WEIGHTS_DIR", "weights")),
     )
