@@ -1,36 +1,49 @@
 # Vision research toolkit
 
-This repository is a starting point for computer-vision experiments. The current codebase contains tools for object detection, dataset preparation, motion-attribute estimation, and inference. These components reflect the inherited baseline and can be replaced or removed as the research question is defined.
+Pipeline modulaire pour préparer un dataset de détection de voitures et entraîner des modèles YOLO légers localement.
 
-## Repository map
+## Dataset
 
-| Path | Purpose |
-| --- | --- |
-| `src/scripts/` | Calibration, dataset preparation, annotation and utility scripts |
-| `src/inferences/` | Image inference and shared inference helpers |
-| `src/tests_unitaires/` | Existing unit tests |
+Le pipeline utilise le dataset public [Roboflow100 Vehicles](https://huggingface.co/datasets/LibreYOLO/vehicles-q0x2v), sous licence **CC BY 4.0**. Il contient 4 058 images annotées en YOLO, réparties en train/validation/test et 12 classes véhicule. Le préparateur ne conserve que `car` et remappe cette classe à l’ID `0`; les images sans voiture restent présentes avec un label vide. Merci de citer et attribuer le dataset conformément à sa licence.
 
-Some workflows additionally expect local datasets, model weights, ROS 2 packages, or CUDA. Those resources are not guaranteed to be present in a fresh checkout.
+Les fichiers sont téléchargés dans `data/raw/` et préparés dans `data/processed/`. Tout le dossier `data/` est ignoré par Git.
 
-## Setup
-
-The main Poetry configuration targets Python 3.10. Create an environment and install the declared dependencies:
+## Installation et configuration
 
 ```bash
 poetry install
+cp .env.example .env
 ```
 
-ROS 2 workflows have additional platform-specific requirements and are not covered by the base installation.
+Les paramètres de départ sont conçus pour un Mac/CPU : YOLOv5nu et YOLOv8n, 10 epochs, batch 4 et images 416×416. Ajuste `.env` selon la mémoire et le temps disponibles. W&B reste désactivé par défaut; aucune clé n’est nécessaire.
 
-## Main entry points
+## Étapes
 
-- Train YOLO models: `poetry run python train_yolo.py`
-- Train the yaw/speed/distance model: `poetry run python train_yaw_speed_distance.py`
-- Prepare a dataset split: `poetry run python src/scripts/split_dataset.py`
-- Generate annotations from simulator ground truth: `poetry run python src/scripts/creation_dataset_gt.py`
+```bash
+# 1. Télécharger les fichiers du dataset public (~222 Mo)
+poetry run python -m src.data.download
 
-The repository does not include dataset files, dataset YAML configurations, or pretrained YOLO weights. Add your own data configuration and model weights locally before running training or inference. Check each script's paths, camera calibration, and tracking settings first.
+# 2. Filtrer les labels pour ne garder que les voitures
+poetry run python -m src.data.prepare
 
-## Research-specific configuration
+# 3. Vérifier les splits, la classe et préparer/télécharger les poids nano
+poetry run python -m src.yolo.prepare
 
-Before adapting the baseline, identify the new study's research question, data sources, target labels, evaluation protocol, and deployment constraints. Then add the dataset configuration and update the scripts and project metadata accordingly. Do not commit raw data, credentials, or machine-specific paths.
+# 4. Entraîner YOLOv5nu puis YOLOv8n et évaluer sur le split test
+poetry run python -m src.yolo.train
+```
+
+`train_yolo.py` reste disponible comme raccourci pour l’étape 4. Ultralytics téléchargera les poids préentraînés nano au premier entraînement; les résultats et poids générés restent sous `runs/`, ignoré par Git.
+
+## Organisation
+
+| Chemin | Rôle |
+| --- | --- |
+| `src/data/download.py` | Téléchargement reproductible d’une révision figée du dataset |
+| `src/data/prepare.py` | Validation, filtrage de la classe `car` et génération du `data.yaml` YOLO |
+| `src/yolo/config.py` | Paramètres d’entraînement chargés depuis `.env` |
+| `src/yolo/prepare.py` | Vérification du dataset et affichage de la configuration |
+| `src/yolo/train.py` | Entraînement comparatif et évaluation finale sur test |
+| `src/inferences/` | Inférence existante et modèles de régression auxiliaires |
+
+Les autres scripts historiques de préparation sont conservés séparément; le nouveau flux de détection de voitures n’en dépend pas.

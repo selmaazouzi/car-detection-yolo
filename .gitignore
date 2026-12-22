@@ -23,6 +23,7 @@ build/
 
 # Local datasets and generated outputs
 /datasets/
+/data/
 /donnees/
 /runs/
 /outputs/
