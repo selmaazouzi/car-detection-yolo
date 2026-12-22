@@ -1,0 +1,42 @@
+# macOS and editor metadata
+.DS_Store
+._*
+.vscode/
+.idea/
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Datasets and generated outputs
+datasets/**/images/
+datasets/**/labels/
+datasets/**/train/
+datasets/**/val/
+datasets/**/test/
+donnees/
+runs/
+mmdet_runs/
+wandb/
+
+# Model weights and experiment artifacts
+*.pt
+*.pth
+*.onnx
+*.engine
+*.ckpt
+*.log
+*.ply

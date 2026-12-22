@@ -13,7 +13,6 @@ This repository is a starting point for computer-vision experiments. The current
 | `src/tools/app_streamlit/` | Streamlit annotation and prediction interfaces |
 | `src/tests_unitaires/` | Existing unit tests |
 | `datasets/`, `models/` | Dataset configuration and model assets |
-| `docs/` | Sphinx documentation |
 
 Some workflows additionally expect local datasets, model weights, ROS 2 packages, RTMaps, CUDA, or external MMDetection installations. Those resources are not guaranteed to be present in a fresh checkout.
 
@@ -36,14 +35,6 @@ For Python 3.11, `pyproject_311.toml` is provided as an alternate configuration;
 - Launch the Streamlit interfaces: `./src/tools/app_streamlit/run_streamlit.sh`
 
 Check each script's configuration before running it. Data paths, model weights, camera calibration, and tracking settings are project-specific and should be supplied for the new study rather than assumed from the inherited defaults.
-
-## Documentation
-
-Build the Sphinx documentation with:
-
-```bash
-poetry run sphinx-build -b html docs docs/_build/html
-```
 
 ## Research-specific configuration
 

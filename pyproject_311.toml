@@ -32,7 +32,6 @@ torchvision = "^0.22.1"
 wandb = "^0.21.0"
 pytest = "^8.4.1"
 mmengine = "^0.10.7"
-sphinx = "^8.2.3"
 
 [build-system]
 requires = ["poetry-core"]
