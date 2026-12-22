@@ -11,9 +11,11 @@ Les fichiers sont téléchargés dans `data/raw/` et préparés dans `data/proce
 ## Installation et configuration
 
 ```bash
-poetry install
+uv sync
 cp .env.example .env
 ```
+
+`uv sync` crée et utilise l’environnement virtuel local `.venv/`. Les commandes ci-dessous passent par `uv run`; il n’est pas nécessaire d’activer manuellement l’environnement. Pour l’activer dans un terminal : `source .venv/bin/activate` (puis `deactivate` pour en sortir).
 
 Les paramètres de départ sont conçus pour un Mac/CPU : YOLOv5nu et YOLOv8n, 10 epochs, batch 4 et images 416×416. Ajuste `.env` selon la mémoire et le temps disponibles. W&B reste désactivé par défaut; aucune clé n’est nécessaire.
 
@@ -21,16 +23,16 @@ Les paramètres de départ sont conçus pour un Mac/CPU : YOLOv5nu et YOLOv8n, 1
 
 ```bash
 # 1. Télécharger les fichiers du dataset public (~222 Mo)
-poetry run python -m src.data.download
+uv run python -m src.data.download
 
 # 2. Filtrer les labels pour ne garder que les voitures
-poetry run python -m src.data.prepare
+uv run python -m src.data.prepare
 
 # 3. Vérifier les splits, la classe et préparer/télécharger les poids nano
-poetry run python -m src.yolo.prepare
+uv run python -m src.yolo.prepare
 
 # 4. Entraîner YOLOv5nu puis YOLOv8n et évaluer sur le split test
-poetry run python -m src.yolo.train
+uv run python -m src.yolo.train
 ```
 
 `train_yolo.py` reste disponible comme raccourci pour l’étape 4. Ultralytics téléchargera les poids préentraînés nano au premier entraînement; les résultats et poids générés restent sous `runs/`, ignoré par Git.
@@ -44,4 +46,3 @@ poetry run python -m src.yolo.train
 | `src/yolo/config.py` | Paramètres d’entraînement chargés depuis `.env` |
 | `src/yolo/prepare.py` | Vérification du dataset et affichage de la configuration |
 | `src/yolo/train.py` | Entraînement comparatif et évaluation finale sur test |
-| `src/inferences/` | Inférence existante et modèles de régression auxiliaires |
