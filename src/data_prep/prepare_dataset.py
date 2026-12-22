@@ -93,7 +93,7 @@ def prepare_dataset(source: Path, destination: Path, target_class: str = "car") 
         examples = "\n".join(f"  - {path}" for path in missing_labels[:5])
         raise FileNotFoundError(
             f"{len(missing_labels)} image(s) sans fichier label, par exemple :\n{examples}\n"
-            "Le téléchargement est probablement incomplet : relance `python -m src.data.download`."
+            "Le téléchargement est probablement incomplet : relance `python -m src.data_prep.download`."
         )
 
     # 4. Copier chaque image et écrire son label filtré (seulement la classe cible, ID 0).

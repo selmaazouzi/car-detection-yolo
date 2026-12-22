@@ -1,4 +1,4 @@
-"""Tests de src/data/prepare.py sur un petit dataset factice au format Roboflow."""
+"""Tests de src/data_prep/prepare_dataset.py sur un petit dataset factice au format Roboflow."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from src.data.prepare import prepare_dataset
+from src.data_prep.prepare_dataset import prepare_dataset
 
 # Dans les datasets factices, `car` a l'ID 2 : il doit devenir 0 en sortie.
 CLASSES = ["bus", "truck", "car"]

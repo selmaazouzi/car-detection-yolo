@@ -23,16 +23,16 @@ Les paramètres de départ sont conçus pour un Mac : YOLOv5nu et YOLOv8n, 10 ep
 
 ```bash
 # 1. Télécharger les fichiers du dataset public (~222 Mo)
-uv run python -m src.data.download
+uv run python -m src.data_prep.download
 
 # 2. Filtrer les labels pour ne garder que les voitures
-uv run python -m src.data.prepare
+uv run python -m src.data_prep.prepare_dataset
 
 # 3. Vérifier les splits, la classe et préparer/télécharger les poids nano
-uv run python -m src.yolo.prepare
+uv run python -m src.training.check_setup
 
 # 4. Entraîner YOLOv5nu puis YOLOv8n et évaluer sur le split test
-uv run python -m src.yolo.train
+uv run python -m src.training.train
 ```
 
 `train_yolo.py` reste disponible comme raccourci pour l’étape 4. Ultralytics téléchargera les poids préentraînés nano au premier entraînement; les résultats et poids générés restent sous `runs/`, ignoré par Git.
@@ -49,9 +49,10 @@ Les tests créent de petits datasets factices dans un dossier temporaire : ils n
 
 | Chemin | Rôle |
 | --- | --- |
-| `src/data/download.py` | Téléchargement reproductible d’une révision figée du dataset |
-| `src/data/prepare.py` | Validation, filtrage de la classe `car` et génération du `data.yaml` YOLO |
-| `src/yolo/config.py` | Paramètres d’entraînement chargés depuis `.env` |
-| `src/yolo/prepare.py` | Vérification du dataset et affichage de la configuration |
-| `src/yolo/train.py` | Entraînement comparatif et évaluation finale sur test |
-| `tests/test_prepare.py` | Tests de la préparation du dataset |
+| `src/data_prep/download.py` | Téléchargement reproductible d’une révision figée du dataset |
+| `src/data_prep/prepare_dataset.py` | Validation, filtrage de la classe `car` et génération du `data.yaml` YOLO |
+| `src/training/config.py` | Paramètres d’entraînement chargés depuis `.env` |
+| `src/training/check_setup.py` | Vérification du dataset et affichage de la configuration |
+| `src/training/train.py` | Entraînement comparatif et évaluation finale sur test |
+| `tests/test_prepare_dataset.py` | Tests de la préparation du dataset |
+| `tests/test_check_setup.py` | Tests de la vérification avant entraînement |

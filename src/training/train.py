@@ -7,14 +7,16 @@ from pathlib import Path
 
 from ultralytics import YOLO
 
-from src.yolo.config import load_config
-from src.yolo.prepare import main as validate_training_setup
+from src.training.config import load_config
+from src.training.check_setup import print_plan, validate_dataset
 
 
 def train_models() -> list[Path]:
     """Train configured models, then evaluate the best weights on the test split."""
-    validate_training_setup()
+    # Configuration chargée une seule fois ; les poids sont téléchargés par YOLO() plus bas.
     config = load_config()
+    validate_dataset(config)
+    print_plan(config)
     if not os.getenv("WANDB_API_KEY"):
         os.environ.setdefault("WANDB_MODE", "disabled")
     # Chemin absolu obligatoire : avec un chemin relatif, Ultralytics 8.4 enregistre sous
