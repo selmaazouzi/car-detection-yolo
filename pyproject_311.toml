@@ -1,8 +1,8 @@
 [tool.poetry]
-name = "A2RL_Stage"
+name = "vision-research-toolkit"
 version = "0.1.0"
 description = "Traitement des données KITTI : projection LiDAR sur image, clustering, bounding boxes YOLO"
-authors = ["BARSOT Thomas <thomas.barsot@insa-rouen.fr>"]
+authors = []
 readme = "README.md"
 packages = [
     { include = "src" }

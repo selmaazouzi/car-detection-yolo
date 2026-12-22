@@ -100,4 +100,3 @@ dependencies:
       - ultralytics-thop==2.0.15
       - wandb==0.21.1
       - yapf==0.43.0
-prefix: /home/toto/miniconda3/envs/openmmlab2

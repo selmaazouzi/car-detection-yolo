@@ -22,7 +22,7 @@ def check_dataset(name, dataset_dir, labels_v0_dir, labels_v1_dir, verif_dir):
     print("Labels v1 : ", len(all_labels))
     print("Images à vérifier :", len(a_verif))
 # === CONFIGURATION ===
-base_path = "/home/barsot/Documents/sv_vision"
+base_path = os.environ.get("DATASET_ROOT", "")
 
 datasets = {
     "kinetiz": {

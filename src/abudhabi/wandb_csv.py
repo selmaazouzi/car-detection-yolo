@@ -1,11 +1,12 @@
+import os
 import pandas as pd
 import wandb
 from pathlib import Path
 
 # ---------------------- PARAMÈTRES À MODIFIER ----------------------
 CSV_PATH = "train/600/12/yolo12s/train/results.csv"  # chemin vers le CSV YOLO
-WANDB_ENTITY = "nafety-insa-rouen-normandie"
-WANDB_PROJECT = "a2rl-abudhabi"
+WANDB_ENTITY = os.environ.get("WANDB_ENTITY", "")
+WANDB_PROJECT = os.environ.get("WANDB_PROJECT", "")
 # -------------------------------------------------------------------
 
 

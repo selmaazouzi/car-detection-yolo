@@ -173,8 +173,8 @@
     <Property LongName="Python_inferences.guard_begin" Type="0" SubType="128">true</Property>
     <Property LongName="Python_inferences.internalInputs" Type="3" SubType="128"><![CDATA[in;18==]]></Property>
     <Property LongName="Python_inferences.internalOutputs" Type="3" SubType="128"><![CDATA[nb_vehicles;0==;0#detected_boxes;21==;50]]></Property>
-    <Property LongName="Python_inferences.internalProperties" Type="3" SubType="128"><![CDATA[model||13||/home/barsot/Documents/sv_vision/models/yolo_corrected_annotations_600_epochs/600/12/small.pt||14#yaw_speed_distance_model||13||/home/barsot/Documents/sv_vision/models/yaw_speed_dist_corrected/resnet18/best_model.pth||14#confidence||11||0.65#useGPU||23||0#display_boxes||23||1#display_yaw_speed_distance||23||0]]></Property>
-    <Property LongName="Python_inferences.internalProperties" Type="3" SubType="128"><![CDATA[model||13||/home/barsot/Documents/sv_vision/models/yolo_corrected_annotations_600_epochs/600/12/small.pt||14#yaw_speed_distance_model||13||/home/barsot/Documents/sv_vision/models/yaw_speed_dist_corrected/resnet18/best_model.pth||14#confidence||11||0.65#useGPU||23||0#display_boxes||23||1#display_yaw_speed_distance||23||1]]></Property>
+    <Property LongName="Python_inferences.internalProperties" Type="3" SubType="128"><![CDATA[model||13||||14#yaw_speed_distance_model||13||||14#confidence||11||0.65#useGPU||23||0#display_boxes||23||1#display_yaw_speed_distance||23||0]]></Property>
+    <Property LongName="Python_inferences.internalProperties" Type="3" SubType="128"><![CDATA[model||13||||14#yaw_speed_distance_model||13||||14#confidence||11||0.65#useGPU||23||0#display_boxes||23||1#display_yaw_speed_distance||23||1]]></Property>
     <ReadOnlyProperty LongName="Python_inferences.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
     <Property LongName="Python_inferences.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="Python_inferences.capturePythonPrint" Type="0">true</Property>
@@ -189,14 +189,14 @@
     <ReadOnlyProperty LongName="Python_inferences.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
     <Property LongName="Python_inferences.className" Type="3"><![CDATA[rtmaps_python]]></Property>
     <Property LongName="Python_inferences.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="Python_inferences.pythonFilename" Type="3" SubType="80"><![CDATA[/home/barsot/Documents/sv_vision/src/rtmaps_detection/inference_yaw_speed_distance.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/inference_yaw_speed_distance.py]]></Relative></Property>
+    <Property LongName="Python_inferences.pythonFilename" Type="3" SubType="80"><![CDATA[]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/inference_yaw_speed_distance.py]]></Relative></Property>
     <Property LongName="Python_inferences.readingPolicy" Type="4"><![CDATA[5|1|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
     <Property LongName="Python_inferences.timeout" Type="1" SubType="1">-1</Property>
     <Property LongName="Python_inferences.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
     <ReadOnlyProperty LongName="Python_inferences.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
     <ReadOnlyProperty LongName="Python_inferences.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
-    <Property LongName="Python_inferences.model" Type="3" SubType="16"><![CDATA[/home/barsot/Documents/sv_vision/models/yolo_corrected_annotations_600_epochs/600/12/small.pt]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../models/yolo_corrected_annotations_600_epochs/600/12/small.pt]]></Relative></Property>
-    <Property LongName="Python_inferences.yaw_speed_distance_model" Type="3" SubType="16"><![CDATA[/home/barsot/Documents/sv_vision/models/yaw_speed_dist_corrected/resnet18/best_model.pth]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../models/yaw_speed_dist_corrected/resnet18/best_model.pth]]></Relative></Property>
+    <Property LongName="Python_inferences.model" Type="3" SubType="16"><![CDATA[]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../models/yolo_corrected_annotations_600_epochs/600/12/small.pt]]></Relative></Property>
+    <Property LongName="Python_inferences.yaw_speed_distance_model" Type="3" SubType="16"><![CDATA[]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../models/yaw_speed_dist_corrected/resnet18/best_model.pth]]></Relative></Property>
     <Property LongName="Python_inferences.confidence" Type="2">0.65</Property>
     <Property LongName="Python_inferences.useGPU" Type="0">false</Property>
     <Property LongName="Python_inferences.display_boxes" Type="0">true</Property>

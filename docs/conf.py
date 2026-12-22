@@ -11,9 +11,9 @@ import sphinx.ext.autodoc
 sphinx.ext.autodoc.DEBUG = True
 sys.path.insert(0, os.path.abspath('..'))  # remonte d’un dossier depuis docs/
 
-project = 'A2RL_Stage'
-copyright = '2025, BARSOT Thomas'
-author = 'BARSOT Thomas'
+project = 'Vision research toolkit'
+copyright = ''
+author = ''
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration

@@ -77,7 +77,7 @@ def inference_and_save_results_simple(inferencer, val_dataset, output_dir, max_i
 
     # Initialiser wandb (avec reprise si run_id donné)
     wandb.init(
-        entity='nafety-insa-rouen-normandie',
+        entity=os.getenv("WANDB_ENTITY"),
         project='f1-detection',
         id=wandb_run_id,
         resume='allow'
@@ -100,7 +100,7 @@ for model_name in MODELS:
 
     # Initialisation W&B (un run par modèle)
     run = wandb.init(
-        entity='nafety-insa-rouen-normandie',
+        entity=os.getenv("WANDB_ENTITY"),
         project='f1-detection',
         name=model_name,
         config={

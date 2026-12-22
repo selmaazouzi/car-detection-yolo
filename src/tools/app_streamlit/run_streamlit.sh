@@ -1,11 +1,15 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Lancer la première app en background
-poetry run streamlit run /home/toto/Documents/A2RL_Stage/src/tools/app_streamlit/app_annotation.py --server.port 8501 --server.address 127.0.0.1 &
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+poetry run streamlit run "$script_dir/app_annotation.py" --server.port 8501 --server.address 127.0.0.1 &
+annotation_pid=$!
+poetry run streamlit run "$script_dir/app_predict.py" --server.port 8502 --server.address 127.0.0.1 &
+prediction_pid=$!
 
-# Lancer la deuxième app en background
-poetry run streamlit run /home/toto/Documents/A2RL_Stage/src/tools/app_streamlit/app_predict.py --server.port 8502 --server.address 127.0.0.1 &
-
-# Attendre que tous les processus enfant restent actifs
-wait
+cleanup() {
+    kill "$annotation_pid" "$prediction_pid" 2>/dev/null || true
+}
+trap cleanup EXIT INT TERM
+wait "$annotation_pid" "$prediction_pid"
 

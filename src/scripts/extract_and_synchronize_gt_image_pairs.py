@@ -21,7 +21,7 @@ parent_dir = os.path.dirname(script_dir)
 parent_dir2 = os.path.dirname(parent_dir)
 OUT_DIR = os.path.join(parent_dir2, "donnees", "donnees_rosbag_v1")
 
-BAG_PATH = "/home/barsot/Documents/rosbag2_2025_10_06-14_15_12_0.mcap"
+BAG_PATH = os.environ.get("ROSBAG_PATH", "")
 
 bridge = CvBridge()
 
