@@ -7,7 +7,7 @@ import tempfile
 import time 
 import os
 from dotenv import load_dotenv
-os.environ["WANDB_DIR"] = str(Path("src/tools/").resolve())
+os.environ["WANDB_DIR"] = str(Path("runs/wandb/").resolve())
 load_dotenv()
 
 # ---------------------- Paramètres modifiables ----------------------

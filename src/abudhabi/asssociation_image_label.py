@@ -3,7 +3,7 @@ import shutil
 
 # === CONFIGURATION ===
 LABELS_DIR = "datasets/dataset_gt/labels"
-IMAGES_SRC_DIR = "/home/tarik/Documents/CAMERARecording/RTMapsProjectFiles/v2/Diagrams/images_kinetiz_high"
+IMAGES_SRC_DIR = os.environ.get("IMAGES_SRC_DIR", "")
 IMAGES_DST_DIR = "datasets/dataset_gt/images"
 
 # Crée le dossier de destination s’il n’existe pas

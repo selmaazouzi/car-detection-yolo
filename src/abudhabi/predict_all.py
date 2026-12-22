@@ -5,7 +5,7 @@ from ultralytics import YOLO
 
 # === PARAMÈTRES ===
 DATASET = "kinetiz"
-DATASET_DIR = f"/home/tarik/Documents/CAMERARecording/RTMapsProjectFiles/v2/Diagrams/images_{DATASET}_high"
+DATASET_DIR = os.environ.get("DATASET_DIR", "")
 OUTPUT_DIR = f"overlays_{DATASET}_v1"
 MODEL_PATH = "train/600/12/yolo12s/train/weights/best.pt"
 CLASS_ID = 0

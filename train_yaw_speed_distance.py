@@ -12,14 +12,14 @@ from tqdm import tqdm
 import torchvision.transforms.functional as TF
 import wandb
 from pathlib import Path
-os.environ["WANDB_DIR"] = str(Path("src/tools/").resolve())
+os.environ["WANDB_DIR"] = str(Path("runs/wandb/").resolve())
 
 # ----------------------------
 # 1. Modèles CNN
 # # ----------------------------
 
 
-from src.rtmaps_detection.models_yaw_speed_distance import (
+from src.inferences.models_yaw_speed_distance import (
     YawSpeedDistRegressor_ResNet18,
     YawSpeedDistRegressor_ConvNeXtTiny,
     YawSpeedDistRegressor_ConvNeXtSmall,

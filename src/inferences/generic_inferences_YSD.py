@@ -7,7 +7,7 @@ import torchvision.transforms as T
 import ast
 import json
 from dotenv import load_dotenv
-from src.rtmaps_detection.models_yaw_speed_distance import (
+from src.inferences.models_yaw_speed_distance import (
     YawSpeedDistRegressor_ResNet18,
     YawSpeedDistRegressor_MobileNetV3Small,
     YawSpeedDistRegressor_ConvNeXtSmall,

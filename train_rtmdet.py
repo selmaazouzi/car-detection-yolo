@@ -16,7 +16,7 @@ import torch
 from mmdet.apis import DetInferencer
 
 # ================== PARAMÈTRES GLOBAUX ==================
-os.environ["WANDB_DIR"] = str(Path("src/tools/").resolve())
+os.environ["WANDB_DIR"] = str(Path("runs/wandb/").resolve())
 
 # Liste des modèles à tester (fichiers de config dans rtmdet_configs/)
 MODELS = ['rtmdet_t', 'rtmdet_s'] #, 'rtmdet_t', 'rtmdet_s
