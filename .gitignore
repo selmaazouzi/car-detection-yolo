@@ -1,10 +1,10 @@
-# macOS and editor metadata
+# macOS / editor metadata
 .DS_Store
 ._*
 .vscode/
 .idea/
 
-# Python environments and generated files
+# Python environments, caches, and package output
 .venv/
 venv/
 __pycache__/
@@ -16,23 +16,19 @@ __pycache__/
 dist/
 build/
 
-# Local configuration and credentials
+# Local secrets and configuration
 .env
 .env.*
 !.env.example
 
-# Datasets and generated outputs
-datasets/**/images/
-datasets/**/labels/
-datasets/**/train/
-datasets/**/val/
-datasets/**/test/
-donnees/
-runs/
-wandb/
-runs/wandb/
+# Local datasets and generated outputs
+/datasets/
+/donnees/
+/runs/
+/outputs/
+/wandb/
 
-# Model weights and experiment artifacts
+# Downloaded or trained model weights and artifacts
 *.pt
 *.pth
 *.onnx

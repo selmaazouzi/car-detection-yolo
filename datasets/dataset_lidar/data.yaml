@@ -1,6 +1,0 @@
-path: ./datasets/dataset_lidar   # Chemin de base vers les images et labels
-train: images/train
-val: images/val
-test: images/test
-nc: 1  # nombre de classes
-names: ['f1car']  # noms des classes

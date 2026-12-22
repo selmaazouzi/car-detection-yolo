@@ -9,7 +9,6 @@ This repository is a starting point for computer-vision experiments. The current
 | `src/scripts/` | Calibration, dataset preparation, annotation and utility scripts |
 | `src/inferences/` | Image inference and shared inference helpers |
 | `src/tests_unitaires/` | Existing unit tests |
-| `datasets/`, `models/` | Dataset configuration and model assets |
 
 Some workflows additionally expect local datasets, model weights, ROS 2 packages, or CUDA. Those resources are not guaranteed to be present in a fresh checkout.
 
@@ -21,7 +20,7 @@ The main Poetry configuration targets Python 3.10. Create an environment and ins
 poetry install
 ```
 
-For Python 3.11, `pyproject_311.toml` is provided as an alternate configuration; use it only if that environment is needed. ROS 2 workflows have additional platform-specific requirements and are not covered by the base installation.
+ROS 2 workflows have additional platform-specific requirements and are not covered by the base installation.
 
 ## Main entry points
 
@@ -30,8 +29,8 @@ For Python 3.11, `pyproject_311.toml` is provided as an alternate configuration;
 - Prepare a dataset split: `poetry run python src/scripts/split_dataset.py`
 - Generate annotations from simulator ground truth: `poetry run python src/scripts/creation_dataset_gt.py`
 
-Check each script's configuration before running it. Data paths, model weights, camera calibration, and tracking settings are project-specific and should be supplied for the new study rather than assumed from the inherited defaults.
+The repository does not include dataset files, dataset YAML configurations, or pretrained YOLO weights. Add your own data configuration and model weights locally before running training or inference. Check each script's paths, camera calibration, and tracking settings first.
 
 ## Research-specific configuration
 
-Before adapting the baseline, identify the new study's research question, data sources, target labels, evaluation protocol, and deployment constraints. Then update the dataset definitions, model configuration, scripts, documentation, and project metadata accordingly. Do not commit raw data, credentials, or machine-specific paths.
+Before adapting the baseline, identify the new study's research question, data sources, target labels, evaluation protocol, and deployment constraints. Then add the dataset configuration and update the scripts and project metadata accordingly. Do not commit raw data, credentials, or machine-specific paths.

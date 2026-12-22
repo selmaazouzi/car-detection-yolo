@@ -1,6 +1,0 @@
-path: ./datasets/dataset_gt_v1
-train: images/train
-val: images/val
-test: images/test
-nc: 1  # nombre de classes
-names: ['f1car']  # noms des classes
