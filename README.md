@@ -37,6 +37,14 @@ uv run python -m src.yolo.train
 
 `train_yolo.py` reste disponible comme raccourci pour l’étape 4. Ultralytics téléchargera les poids préentraînés nano au premier entraînement; les résultats et poids générés restent sous `runs/`, ignoré par Git.
 
+## Tests
+
+```bash
+uv run pytest
+```
+
+Les tests créent de petits datasets factices dans un dossier temporaire : ils ne téléchargent rien et ne touchent pas à `data/`.
+
 ## Organisation
 
 | Chemin | Rôle |
@@ -46,3 +54,4 @@ uv run python -m src.yolo.train
 | `src/yolo/config.py` | Paramètres d’entraînement chargés depuis `.env` |
 | `src/yolo/prepare.py` | Vérification du dataset et affichage de la configuration |
 | `src/yolo/train.py` | Entraînement comparatif et évaluation finale sur test |
+| `tests/test_prepare.py` | Tests de la préparation du dataset |

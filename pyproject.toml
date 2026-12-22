@@ -11,6 +11,17 @@ dependencies = [
     "ultralytics>=8.3.153",
 ]
 
+[dependency-groups]
+# Outils de développement, installés par `uv sync` mais pas nécessaires à l'exécution.
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Rend le package `src` importable depuis les tests.
+pythonpath = ["."]
+
 [tool.uv]
 # Projet exécuté depuis sa racine; pas besoin d'installer le module `src`.
 package = false
