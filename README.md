@@ -37,6 +37,16 @@ uv run python -m src.training.train
 
 `train_yolo.py` reste disponible comme raccourci pour l’étape 4. Ultralytics téléchargera les poids préentraînés nano au premier entraînement dans `weights/` (réglable avec `YOLO_WEIGHTS_DIR`); les résultats et poids entraînés restent sous `runs/`. Les deux dossiers sont ignorés par Git.
 
+## Nettoyage
+
+```bash
+./clean.sh            # caches Python/pytest et data/processed/
+./clean.sh --all      # idem + dataset téléchargé data/raw/ (à retélécharger ensuite)
+./clean.sh --dry-run  # affiche ce qui serait supprimé, sans rien supprimer
+```
+
+Le script remet le dépôt dans son état de départ, sans jamais toucher à `runs/` (résultats et poids entraînés), `weights/` (poids préentraînés), aux fichiers `.pt`, à `.venv/` ni à `.env`.
+
 ## Tests
 
 ```bash
@@ -56,3 +66,4 @@ Les tests créent de petits datasets factices dans un dossier temporaire : ils n
 | `src/training/train.py` | Entraînement comparatif et évaluation finale sur test |
 | `tests/test_prepare_dataset.py` | Tests de la préparation du dataset |
 | `tests/test_check_setup.py` | Tests de la vérification avant entraînement |
+| `clean.sh` | Nettoyage des fichiers générés, en gardant `runs/` et `weights/` |
